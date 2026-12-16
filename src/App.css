@@ -1,0 +1,105 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f3f4f6;
+  color: #1f2937;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  align-items: start;
+}
+
+.tabs { grid-column: 1 / -1; display: flex; gap: 8px; }
+.wide { grid-column: 1 / -1; }
+
+.card {
+  min-width: 0;
+  padding: 16px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+h2 { margin: 0 0 12px; font-size: 16px; }
+h3 { margin: 16px 0 8px; font-size: 14px; }
+
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { color: #6b7280; font-weight: normal; text-align: left; }
+th, td { padding: 6px 8px; border-bottom: 1px solid #f3f4f6; }
+.group-row th { padding-top: 12px; color: #1f2937; font-weight: 600; background: #f9fafb; }
+.row-buttons { white-space: nowrap; }
+.row-buttons button + button { margin-left: 6px; }
+.empty { color: #6b7280; }
+
+.swatch { display: inline-block; width: 40px; height: 16px; border-radius: 3px; }
+.tag {
+  padding: 0 6px;
+  background: #fde68a;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rule-form {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+}
+.rule-form h3, .rule-form .error, .form-buttons, .preview { grid-column: 1 / -1; }
+.rule-form h3 { margin: 0; }
+.error { margin: 0; color: #b91c1c; }
+.form-buttons { display: flex; gap: 8px; }
+
+.preview textarea, .tester select { margin: 4px 0 8px; }
+.preview .output { min-height: 0; }
+.preview .empty { margin: 0; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font: inherit;
+}
+input[type='color'] { width: 48px; height: 32px; padding: 2px; }
+input[type='checkbox'] { width: auto; }
+textarea { resize: vertical; }
+
+button {
+  padding: 6px 14px;
+  background: #2563eb;
+  color: white;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+button.secondary { background: #e5e7eb; color: #1f2937; }
+.center { margin-top: 12px; text-align: center; }
+
+.output {
+  min-height: 100px;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
+mark { background: none; color: inherit; }
+mark .tag { margin-left: 4px; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+}
